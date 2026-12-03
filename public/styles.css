@@ -707,6 +707,11 @@ body.is-modal-open {
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
+.history[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 .history::backdrop {
   background: rgba(5, 4, 3, 0.72);
   backdrop-filter: blur(4px);
@@ -714,6 +719,7 @@ body.is-modal-open {
 
 .history__header {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -730,7 +736,8 @@ body.is-modal-open {
 }
 
 .history__body {
-  max-height: calc(min(82vh, 760px) - 142px);
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 4px 18px 14px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -740,6 +747,7 @@ body.is-modal-open {
 
 .history__footer {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -855,20 +863,6 @@ body.is-modal-open {
     border-radius: 16px;
   }
 
-  .history[open] {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .history__header,
-  .history__footer {
-    flex: none;
-  }
-
-  .history__body {
-    flex: 1 1 auto;
-    max-height: none;
-  }
 }
 
 @media (max-width: 440px) {
