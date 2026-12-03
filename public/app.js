@@ -565,6 +565,7 @@ function clearHistory() {
   state.history = [];
   saveHistory();
   renderHistory();
+  els.historyClose.focus();
 }
 
 function loadHistory() {
