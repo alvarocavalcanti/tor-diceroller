@@ -340,9 +340,11 @@ function renderResult(resolved) {
       const className = resolved.feat.length === 2
         ? ` is-${kept ? 'kept' : 'discarded'}`
         : '';
-      return `<span class="mini-die mini-die--feat${className}" title="${
-        kept ? 'Kept' : 'Discarded'
-      }">${faceMarkup(die.face)}</span>`;
+      return `<span class="mini-die mini-die--feat${className}" aria-label="Feat: ${faceName(
+        die.face
+      )}${kept ? '' : ', discarded'}" title="${kept ? 'Kept' : 'Discarded'}">${faceMarkup(
+        die.face
+      )}</span>`;
     })
     .join('');
 
@@ -352,7 +354,9 @@ function renderResult(resolved) {
           (die) =>
             `<span class="mini-die mini-die--d6${
               die.negated ? ' is-zeroed' : ''
-            }" title="${die.negated ? 'Weary: counts as 0' : 'Success die'}">${die.face}</span>`
+            }" aria-label="Success: ${die.face}${die.negated ? ', weary, zero' : ''}" title="${
+              die.negated ? 'Weary: counts as 0' : 'Success die'
+            }">${die.face}</span>`
         )
         .join('')
     : '<span class="result__none">None</span>';
@@ -419,10 +423,13 @@ function faceMarkup(face) {
 }
 
 function dieLabel(kind, index, face) {
-  let name = String(face);
-  if (face === EYE) name = 'Eye of Sauron, zero';
-  if (face === GANDALF) name = 'Gandalf Rune, twelve';
-  return `${kind} die ${index + 1}, ${name}`;
+  return `${kind} die ${index + 1}, ${faceName(face)}`;
+}
+
+function faceName(face) {
+  if (face === EYE) return 'Eye of Sauron, zero';
+  if (face === GANDALF) return 'Gandalf Rune, twelve';
+  return String(face);
 }
 
 function addToHistory(roll) {
@@ -467,7 +474,9 @@ function historyEntryMarkup(entry) {
       const className = entry.feat.length === 2
         ? ` is-${kept ? 'kept' : 'discarded'}`
         : '';
-      return `<span class="mini-die mini-die--feat${className}">${faceMarkup(die.face)}</span>`;
+      return `<span class="mini-die mini-die--feat${className}" aria-label="Feat: ${faceName(
+        die.face
+      )}${kept ? '' : ', discarded'}">${faceMarkup(die.face)}</span>`;
     })
     .join('');
 
@@ -475,7 +484,9 @@ function historyEntryMarkup(entry) {
     ? entry.success
         .map((die) => {
           const zeroed = entry.weary && die.face >= 1 && die.face <= 3;
-          return `<span class="mini-die mini-die--d6${zeroed ? ' is-zeroed' : ''}">${die.face}</span>`;
+          return `<span class="mini-die mini-die--d6${zeroed ? ' is-zeroed' : ''}" aria-label="Success: ${
+            die.face
+          }${zeroed ? ', weary, zero' : ''}">${die.face}</span>`;
         })
         .join('')
     : '<span class="history__none">—</span>';
@@ -586,11 +597,13 @@ function saveHistory() {
 
 function isValidEntry(entry) {
   if (!entry || typeof entry !== 'object') return false;
-  if (typeof entry.id !== 'string' || !Number.isFinite(entry.ts)) return false;
+  if (typeof entry.id !== 'string' || !isValidTimestamp(entry.ts)) return false;
   if (!Array.isArray(entry.feat) || entry.feat.length < 1 || entry.feat.length > 2) return false;
   if (!Array.isArray(entry.success) || entry.success.length > 6) return false;
-  if (!entry.feat.every((die) => isDie(die) && die.face >= 1 && die.face <= 12)) return false;
-  if (!entry.success.every((die) => isDie(die) && die.face >= 1 && die.face <= 6)) return false;
+  if (!entry.feat.every((die) => isDie(die, 1) && die.face >= 1 && die.face <= 12)) return false;
+  if (!entry.success.every((die) => isDie(die, 5) && die.face >= 1 && die.face <= 6)) {
+    return false;
+  }
   if (!entry.feat.some((die) => die.index === entry.keptIndex)) return false;
   if (entry.mode !== 'favoured' && entry.mode !== 'ill') return false;
   if (typeof entry.weary !== 'boolean' || typeof entry.miserable !== 'boolean') return false;
@@ -601,8 +614,18 @@ function isValidEntry(entry) {
   return true;
 }
 
-function isDie(die) {
-  return Boolean(die) && Number.isInteger(die.index) && Number.isInteger(die.face);
+function isValidTimestamp(value) {
+  return Number.isFinite(value) && !Number.isNaN(new Date(value).getTime());
+}
+
+function isDie(die, maxIndex) {
+  return (
+    Boolean(die) &&
+    Number.isInteger(die.index) &&
+    die.index >= 0 &&
+    die.index <= maxIndex &&
+    Number.isInteger(die.face)
+  );
 }
 
 function selectedCount(flags) {
