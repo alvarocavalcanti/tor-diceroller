@@ -8,7 +8,7 @@ Static, dependency-free dice roller for The One Ring RPG. Vanilla HTML, CSS, and
 
 ## Layout
 
-- `public/` — the deployed site: `index.html`, `styles.css`, `app.js`, `_headers`
+- `public/` — the deployed site: `index.html`, `styles.css`, `app.js`, `_headers`, `robots.txt`, `sitemap.xml`
 - `REQUIREMENTS.md` — product specification
 - `dice set.jpg` — local visual reference, intentionally gitignored
 - `.github/` — Dependabot configuration and CI
