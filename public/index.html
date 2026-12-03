@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#141210">
+    <meta name="description" content="A dice roller for The One Ring RPG: Feat dice, Success dice, Weary and Miserable.">
+    <title>TOR Dice Roller</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='18'%20fill='%23f3e9d2'/%3E%3Ctext%20x='50'%20y='70'%20font-family='Georgia,serif'%20font-size='58'%20font-weight='700'%20text-anchor='middle'%20fill='%23b5271d'%3E12%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div class="app__brand">
+          <h1 class="app__title">TOR Dice Roller</h1>
+          <p class="app__subtitle">The One Ring</p>
+        </div>
+        <button class="icon-button" id="history-open" type="button" aria-label="Open roll history" title="Roll history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+            <path d="M3 4.5V9h4.5"></path>
+            <path d="M12 7.5V12l3 2"></path>
+          </svg>
+        </button>
+      </header>
+
+      <main class="app__main">
+        <section class="dice-section" aria-labelledby="feat-label">
+          <div class="dice-section__head">
+            <h2 class="dice-section__title" id="feat-label">Feat Dice <span class="dice-section__hint">d12</span></h2>
+            <span class="dice-section__count" id="feat-count" aria-hidden="true">1 / 2</span>
+          </div>
+          <div class="dice-row dice-row--feat" role="group" aria-labelledby="feat-label">
+            <button class="die die--feat" type="button" data-kind="feat" data-index="0" aria-pressed="true" aria-label="Feat die 1">
+              <span class="die__inner">
+                <span class="die__face" data-face></span>
+                <span class="die__type" aria-hidden="true">d12</span>
+              </span>
+            </button>
+            <button class="die die--feat" type="button" data-kind="feat" data-index="1" aria-pressed="false" aria-label="Feat die 2">
+              <span class="die__inner">
+                <span class="die__face" data-face></span>
+                <span class="die__type" aria-hidden="true">d12</span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="dice-section" aria-labelledby="success-label">
+          <div class="dice-section__head">
+            <h2 class="dice-section__title" id="success-label">Success Dice <span class="dice-section__hint">d6</span></h2>
+            <span class="dice-section__count" id="success-count" aria-hidden="true">0 / 6</span>
+          </div>
+          <div class="dice-row dice-row--success" role="group" aria-labelledby="success-label">
+            <button class="die die--d6" type="button" data-kind="success" data-index="0" aria-pressed="false" aria-label="Success die 1">
+              <span class="die__inner">
+                <span class="die__face" data-face></span>
+                <span class="die__type" aria-hidden="true">d6</span>
+              </span>
+            </button>
+            <button class="die die--d6" type="button" data-kind="success" data-index="1" aria-pressed="false" aria-label="Success die 2">
+              <span class="die__inner">
+                <span class="die__face" data-face></span>
+                <span class="die__type" aria-hidden="true">d6</span>
+              </span>
+            </button>
+            <button class="die die--d6" type="button" data-kind="success" data-index="2" aria-pressed="false" aria-label="Success die 3">
+              <span class="die__inner">
+                <span class="die__face" data-face></span>
+                <span class="die__type" aria-hidden="true">d6</span>
+              </span>
+            </button>
+            <button class="die die--d6" type="button" data-kind="success" data-index="3" aria-pressed="false" aria-label="Success die 4">
+              <span class="die__inner">
+                <span class="die__face" data-face></span>
+                <span class="die__type" aria-hidden="true">d6</span>
+              </span>
+            </button>
+            <button class="die die--d6" type="button" data-kind="success" data-index="4" aria-pressed="false" aria-label="Success die 5">
+              <span class="die__inner">
+                <span class="die__face" data-face></span>
+                <span class="die__type" aria-hidden="true">d6</span>
+              </span>
+            </button>
+            <button class="die die--d6" type="button" data-kind="success" data-index="5" aria-pressed="false" aria-label="Success die 6">
+              <span class="die__inner">
+                <span class="die__face" data-face></span>
+                <span class="die__type" aria-hidden="true">d6</span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="controls" aria-label="Roll options">
+          <fieldset class="conditions">
+            <legend class="sr-only">Conditions</legend>
+            <label class="chip">
+              <input type="checkbox" id="weary">
+              <span>Weary</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" id="miserable">
+              <span>Miserable</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="mode" id="mode-fieldset" hidden>
+            <legend class="sr-only">Feat die mode</legend>
+            <div class="segmented">
+              <label class="segment">
+                <input type="radio" name="mode" value="favoured" checked>
+                <span>Favoured</span>
+              </label>
+              <label class="segment">
+                <input type="radio" name="mode" value="ill">
+                <span>Ill-favoured</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button class="roll-button" id="roll" type="button">Roll</button>
+        </section>
+
+        <section class="result" id="result" aria-live="polite" aria-atomic="true">
+          <p class="result__placeholder">Select your dice, then roll.</p>
+        </section>
+      </main>
+
+      <footer class="app__footer">
+        <p>Unofficial fan tool — not affiliated with Free League Publishing.</p>
+      </footer>
+    </div>
+
+    <dialog class="history" id="history-dialog" aria-labelledby="history-title">
+      <div class="history__header">
+        <h2 class="history__title" id="history-title">Roll History</h2>
+        <button class="icon-button icon-button--small" id="history-close" type="button" aria-label="Close roll history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12"></path>
+            <path d="M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="history__body" id="history-list"></div>
+      <div class="history__footer">
+        <span class="history__count" id="history-count"></span>
+        <button class="text-button" id="history-clear" type="button">Clear history</button>
+      </div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
