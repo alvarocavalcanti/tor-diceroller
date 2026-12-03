@@ -4,6 +4,7 @@
   --ivory-deep: #e3d3b0;
   --red: #b5271d;
   --red-bright: #d33a2c;
+  --red-light: #ff7a6e;
   --red-dark: #7e1712;
   --gold: #e8c877;
   --muted: #a99c86;
@@ -159,7 +160,7 @@ body.is-modal-open {
 }
 
 .dice-section__hint {
-  color: rgba(169, 156, 134, 0.6);
+  color: var(--muted);
   letter-spacing: 0.1em;
 }
 
@@ -575,7 +576,7 @@ body.is-modal-open {
 }
 
 .result__outcome--failure {
-  color: var(--red-bright);
+  color: var(--red-light);
 }
 
 .result__outcome--neutral {
@@ -743,6 +744,11 @@ body.is-modal-open {
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: rgba(243, 233, 210, 0.25) transparent;
+}
+
+.history__body:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: -2px;
 }
 
 .history__footer {
