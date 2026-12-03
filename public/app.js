@@ -328,9 +328,13 @@ function updateDiceFaces(resolved) {
 }
 
 function renderPlaceholder(featCount) {
-  els.result.innerHTML = `<p class="result__placeholder">${
+  const markup = `<p class="result__placeholder">${
     featCount === 0 ? 'Select at least one Feat die.' : 'Select your dice, then roll.'
   }</p>`;
+
+  if (els.result.innerHTML !== markup) {
+    els.result.innerHTML = markup;
+  }
 }
 
 function renderResult(resolved) {
@@ -340,7 +344,7 @@ function renderResult(resolved) {
       const className = resolved.feat.length === 2
         ? ` is-${kept ? 'kept' : 'discarded'}`
         : '';
-      return `<span class="mini-die mini-die--feat${className}" aria-label="Feat: ${faceName(
+      return `<span class="mini-die mini-die--feat${className}" role="img" aria-label="Feat: ${faceName(
         die.face
       )}${kept ? '' : ', discarded'}" title="${kept ? 'Kept' : 'Discarded'}">${faceMarkup(
         die.face
@@ -354,9 +358,9 @@ function renderResult(resolved) {
           (die) =>
             `<span class="mini-die mini-die--d6${
               die.negated ? ' is-zeroed' : ''
-            }" aria-label="Success: ${die.face}${die.negated ? ', weary, zero' : ''}" title="${
-              die.negated ? 'Weary: counts as 0' : 'Success die'
-            }">${die.face}</span>`
+            }" role="img" aria-label="Success: ${die.face}${
+              die.negated ? ', weary, zero' : ''
+            }" title="${die.negated ? 'Weary: counts as 0' : 'Success die'}">${die.face}</span>`
         )
         .join('')
     : '<span class="result__none">None</span>';
@@ -474,7 +478,7 @@ function historyEntryMarkup(entry) {
       const className = entry.feat.length === 2
         ? ` is-${kept ? 'kept' : 'discarded'}`
         : '';
-      return `<span class="mini-die mini-die--feat${className}" aria-label="Feat: ${faceName(
+      return `<span class="mini-die mini-die--feat${className}" role="img" aria-label="Feat: ${faceName(
         die.face
       )}${kept ? '' : ', discarded'}">${faceMarkup(die.face)}</span>`;
     })
@@ -484,7 +488,7 @@ function historyEntryMarkup(entry) {
     ? entry.success
         .map((die) => {
           const zeroed = entry.weary && die.face >= 1 && die.face <= 3;
-          return `<span class="mini-die mini-die--d6${zeroed ? ' is-zeroed' : ''}" aria-label="Success: ${
+          return `<span class="mini-die mini-die--d6${zeroed ? ' is-zeroed' : ''}" role="img" aria-label="Success: ${
             die.face
           }${zeroed ? ', weary, zero' : ''}">${die.face}</span>`;
         })
@@ -510,9 +514,9 @@ function historyEntryMarkup(entry) {
         <strong class="history__total">${entry.total}</strong>
       </header>
       <div class="history__dice">
-        <span class="history__group" aria-label="Feat dice">${featChips}</span>
+        <span class="history__group" role="group" aria-label="Feat dice">${featChips}</span>
         <span class="history__plus" aria-hidden="true">+</span>
-        <span class="history__group" aria-label="Success dice">${successChips}</span>
+        <span class="history__group" role="group" aria-label="Success dice">${successChips}</span>
       </div>
       ${tagsMarkup}
     </article>
