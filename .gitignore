@@ -1,0 +1,8 @@
+.DS_Store
+.wrangler/
+node_modules/
+.env
+.env.*
+
+# Third-party reference photo kept local
+dice set.jpg
