@@ -7,22 +7,6 @@ const GANDALF = 12;
 const ROLL_ANIMATION_MS = 420;
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-const EYE_SVG =
-  '<svg class="die__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<path d="M2 12C6 5.5 18 5.5 22 12C18 18.5 6 18.5 2 12Z"></path>' +
-  '<ellipse cx="12" cy="12" rx="2.1" ry="5.1" fill="currentColor" stroke="none"></ellipse>' +
-  '</svg>';
-
-const GANDALF_SVG =
-  '<svg class="die__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<path d="M10.5 3v18"></path>' +
-  '<path d="M10.5 6.5c5.5-1 8.5 1.5 7.5 5.5-.7 2.7-3.6 4-7.5 3.5"></path>' +
-  '<path d="M10.5 15.5 18 21"></path>' +
-  '<circle cx="6.5" cy="6" r="1.15" fill="currentColor" stroke="none"></circle>' +
-  '<circle cx="5.5" cy="11.5" r="1.15" fill="currentColor" stroke="none"></circle>' +
-  '<circle cx="20" cy="17.5" r="1.15" fill="currentColor" stroke="none"></circle>' +
-  '</svg>';
-
 const TIME_FORMAT = new Intl.DateTimeFormat(undefined, {
   dateStyle: 'medium',
   timeStyle: 'short',
@@ -282,18 +266,18 @@ function resolveRoll(roll, options) {
 
 function updateDiceFaces(resolved) {
   els.featDice.forEach((button, index) => {
-    const faceElement = button.querySelector('[data-face]');
+    const symbol = button.querySelector('[data-symbol]');
     const die = resolved ? resolved.feat.find((item) => item.index === index) : null;
 
     if (!die) {
-      faceElement.innerHTML = '';
+      symbol.innerHTML = '';
       delete button.dataset.rolled;
       button.classList.remove('is-kept', 'is-discarded');
       button.setAttribute('aria-label', `Feat die ${index + 1}`);
       return;
     }
 
-    faceElement.innerHTML = faceMarkup(die.face);
+    symbol.innerHTML = featSymbolMarkup(die.face);
     button.dataset.rolled = 'true';
 
     const kept = resolved.feat.length === 1 || die.index === resolved.kept.index;
@@ -420,9 +404,23 @@ function renderResult(resolved) {
   `;
 }
 
+function featSymbolMarkup(face) {
+  if (face === EYE) {
+    return '<use href="#feat-eye" transform="translate(79.08 -43.74)"></use>';
+  }
+  if (face === GANDALF) {
+    return '<use href="#feat-rune"></use>';
+  }
+  return `<text x="144.53" y="126.62" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-size="26" font-weight="700" fill="currentColor">${face}</text>`;
+}
+
 function faceMarkup(face) {
-  if (face === EYE) return EYE_SVG;
-  if (face === GANDALF) return GANDALF_SVG;
+  if (face === EYE) {
+    return '<svg class="die__glyph" viewBox="45.45 161.64 40 17.44" aria-hidden="true"><use href="#feat-eye"></use></svg>';
+  }
+  if (face === GANDALF) {
+    return '<svg class="die__glyph" viewBox="136.25 115.23 16.6 22.82" aria-hidden="true"><use href="#feat-rune"></use></svg>';
+  }
   return `<span class="die__value">${face}</span>`;
 }
 
