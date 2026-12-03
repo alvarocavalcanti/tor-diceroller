@@ -271,14 +271,12 @@ function updateDiceFaces(resolved) {
 
     if (!die) {
       symbol.innerHTML = '';
-      delete button.dataset.rolled;
       button.classList.remove('is-kept', 'is-discarded');
       button.setAttribute('aria-label', `Feat die ${index + 1}`);
       return;
     }
 
     symbol.innerHTML = featSymbolMarkup(die.face);
-    button.dataset.rolled = 'true';
 
     const kept = resolved.feat.length === 1 || die.index === resolved.kept.index;
     button.classList.toggle('is-kept', kept);
@@ -295,14 +293,12 @@ function updateDiceFaces(resolved) {
 
     if (!die) {
       faceElement.innerHTML = '';
-      delete button.dataset.rolled;
       button.classList.remove('is-negated');
       button.setAttribute('aria-label', `Success die ${index + 1}`);
       return;
     }
 
     faceElement.innerHTML = `<span class="die__value">${die.face}</span>`;
-    button.dataset.rolled = 'true';
     button.classList.toggle('is-negated', die.negated);
     button.setAttribute(
       'aria-label',
