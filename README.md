@@ -43,6 +43,8 @@ public/
   styles.css   Ivory-and-red dice theme, layout, history dialog
   app.js       Roll engine, rendering, localStorage history
   _headers     Cloudflare Pages security headers
+  robots.txt   Crawler policy
+  sitemap.xml  Sitemap
 .github/
   dependabot.yml
   workflows/ci.yml

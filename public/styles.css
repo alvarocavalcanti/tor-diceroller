@@ -115,6 +115,27 @@ body.is-modal-open {
   margin: 0;
 }
 
+.app__footer p + p {
+  margin-top: 4px;
+}
+
+.app__byline a {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(243, 233, 210, 0.5);
+}
+
+.app__byline a:hover {
+  color: var(--red-light);
+}
+
+.app__byline a:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
 .icon-button {
   display: inline-grid;
   place-items: center;
